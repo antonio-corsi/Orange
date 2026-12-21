@@ -1,0 +1,227 @@
+<?xml version='1.0' encoding='utf-8'?>
+<scheme version="2.0" title="Outlier e drift della clientela" description="Conti professionali di settembre 2025 e 2026. Seguire i nodi da 01 a 10. Dati sintetici. Il nodo 07 esegue un breve script Python locale per applicare a T1 la foresta stimata su T0.">
+	<nodes>
+		<node id="0" name="File" qualified_name="Orange.widgets.data.owfile.OWFile" project_name="Orange3" version="" title="T0  ·  Settembre 2025" position="(95, 145)" />
+		<node id="1" name="File" qualified_name="Orange.widgets.data.owfile.OWFile" project_name="Orange3" version="" title="T1  ·  Settembre 2026" position="(95, 394)" />
+		<node id="2" name="Concatenate" qualified_name="Orange.widgets.data.owconcatenate.OWConcatenate" project_name="Orange3" version="" title="Unisci i periodi" position="(306, 215)" />
+		<node id="3" name="Box Plot" qualified_name="Orange.widgets.visualize.owboxplot.OWBoxPlot" project_name="Orange3" version="" title="01  ·  Accrediti" position="(540, 89)" />
+		<node id="4" name="Scatter Plot" qualified_name="Orange.widgets.visualize.owscatterplot.OWScatterPlot" project_name="Orange3" version="" title="02  ·  Flussi" position="(540, 211)" />
+		<node id="5" name="Select Rows" qualified_name="Orange.widgets.data.owselectrows.OWSelectRows" project_name="Orange3" version="" title="03  ·  Soglia storica" position="(540, 343)" />
+		<node id="6" name="Pivot Table" qualified_name="Orange.widgets.data.owpivot.OWPivot" project_name="Orange3" version="" title="04  ·  Oltre soglia" position="(804, 177)" />
+		<node id="7" name="Data Table" qualified_name="Orange.widgets.data.owtable.OWTable" project_name="Orange3" version="" title="05  ·  Conti segnalati" position="(804, 304)" />
+		<node id="8" name="Box Plot" qualified_name="Orange.widgets.visualize.owboxplot.OWBoxPlot" project_name="Orange3" version="" title="06  ·  Dopo il filtro" position="(804, 435)" />
+		<node id="9" name="Python Script" qualified_name="Orange.widgets.data.owpythonscript.OWPythonScript" project_name="Orange3" version="" title="07  ·  Stima su T0" position="(463, 503)" />
+		<node id="10" name="Pivot Table" qualified_name="Orange.widgets.data.owpivot.OWPivot" project_name="Orange3" version="" title="08  ·  T1 visto da T0" position="(685, 547)" />
+		<node id="11" name="Outliers" qualified_name="Orange.widgets.data.owoutliers.OWOutliers" project_name="Orange3" version="" title="09  ·  Stima su T1" position="(444, 665)" />
+		<node id="12" name="Pivot Table" qualified_name="Orange.widgets.data.owpivot.OWPivot" project_name="Orange3" version="" title="10  ·  T1 visto da T1" position="(685, 665)" />
+	</nodes>
+	<links>
+		<link id="0" source_node_id="0" sink_node_id="2" source_channel="Data" sink_channel="Additional Data" enabled="true" source_channel_id="data" sink_channel_id="additional_data" />
+		<link id="1" source_node_id="1" sink_node_id="2" source_channel="Data" sink_channel="Additional Data" enabled="true" source_channel_id="data" sink_channel_id="additional_data" />
+		<link id="2" source_node_id="2" sink_node_id="3" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+		<link id="3" source_node_id="2" sink_node_id="4" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+		<link id="4" source_node_id="2" sink_node_id="5" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+		<link id="5" source_node_id="2" sink_node_id="9" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+		<link id="6" source_node_id="5" sink_node_id="6" source_channel="Matching Data" sink_channel="Data" enabled="true" source_channel_id="matching_data" sink_channel_id="data" />
+		<link id="7" source_node_id="5" sink_node_id="7" source_channel="Matching Data" sink_channel="Data" enabled="true" source_channel_id="matching_data" sink_channel_id="data" />
+		<link id="8" source_node_id="5" sink_node_id="8" source_channel="Unmatched Data" sink_channel="Data" enabled="true" source_channel_id="unmatched_data" sink_channel_id="data" />
+		<link id="9" source_node_id="9" sink_node_id="10" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+		<link id="10" source_node_id="1" sink_node_id="11" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+		<link id="11" source_node_id="11" sink_node_id="12" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+	</links>
+	<annotations>
+		<text id="0" type="text/plain" rect="20, 18, 420, 65">CONTI PROFESSIONALI   /   SETTEMBRE
+Confronto fra due campioni indipendenti</text>
+		<text id="1" type="text/plain" rect="701, 34, 322, 67">01 – 06    •    Soglia sugli accrediti
+Confronta i due periodi prima e
+dopo l’esclusione dei casi estremi.</text>
+		<text id="2" type="text/plain" rect="16, 595, 275, 116">07 – 10    •    Isolation Forest
+Stessi dati da valutare (T1).
+Cambia il periodo usato
+per addestrare il modello.</text>
+	</annotations>
+	<node_properties>
+		<properties node_id="0" format="pickle">gASV5QAAAAAAAAB9lCiMBnNvdXJjZZRLAIwLYWN0aXZlX3BhdGiUjB5vcmFuZ2V3aWRnZXQudXRp
+bHMuZmlsZWRpYWxvZ3OUjApSZWNlbnRQYXRolJOUKYGUfZQojAdhYnNwYXRolIwbQ29udGlfVDBf
+U2V0dGVtYnJlXzIwMjUuY3N2lIwGcHJlZml4lIwHYmFzZWRpcpSMB3JlbHBhdGiUaAmMBXRpdGxl
+lIwAlIwFc2hlZXSUaA6MC2ZpbGVfZm9ybWF0lE51YowMcmVjZW50X3BhdGhzlF2UaAZhjAtfX3Zl
+cnNpb25fX5RLAnUu
+</properties>
+		<properties node_id="1" format="pickle">gASV5QAAAAAAAAB9lCiMBnNvdXJjZZRLAIwLYWN0aXZlX3BhdGiUjB5vcmFuZ2V3aWRnZXQudXRp
+bHMuZmlsZWRpYWxvZ3OUjApSZWNlbnRQYXRolJOUKYGUfZQojAdhYnNwYXRolIwbQ29udGlfVDFf
+U2V0dGVtYnJlXzIwMjYuY3N2lIwGcHJlZml4lIwHYmFzZWRpcpSMB3JlbHBhdGiUaAmMBXRpdGxl
+lIwAlIwFc2hlZXSUaA6MC2ZpbGVfZm9ybWF0lE51YowMcmVjZW50X3BhdGhzlF2UaAZhjAtfX3Zl
+cnNpb25fX5RLAnUu
+</properties>
+		<properties node_id="2" format="literal">{   '__version__': 1,
+    'append_source_column': False,
+    'auto_commit': True,
+    'ignore_compute_value': False,
+    'ignore_names': False,
+    'merge_type': 0,
+    'source_attr_name': 'Source ID',
+    'source_column_role': 0}</properties>
+		<properties node_id="3" format="pickle">gASVyQEAAAAAAAB9lCiMB2NvbXBhcmWUSwCME29yZGVyX2J5X2ltcG9ydGFuY2WUiYwcb3JkZXJf
+Z3JvdXBpbmdfYnlfaW1wb3J0YW5jZZSJjBBzaG93X2Fubm90YXRpb25zlIiMC3Nob3dfbGFiZWxz
+lIiMDXNpZ190aHJlc2hvbGSURz+pmZmZmZmajApzb3J0X2ZyZXFzlImMCHN0YXR0ZXN0lEsAjAlz
+dHJldGNoZWSUiIwLX192ZXJzaW9uX1+USwGMEGNvbnRleHRfc2V0dGluZ3OUXZSMFW9yYW5nZXdp
+ZGdldC5zZXR0aW5nc5SMB0NvbnRleHSUk5QpgZR9lCiMBnZhbHVlc5R9lCiMCWF0dHJpYnV0ZZSM
+DUFjY3JlZGl0aV9FVVKUS2aGlIwJZ3JvdXBfdmFylIwHUGVyaW9kb5RLZYaUjAlzZWxlY3Rpb26U
+KUr+////hpRoCksBdYwKYXR0cmlidXRlc5R9lChoFUsCjA1QYWdhbWVudGlfRVVSlEsCjAtOX2Fj
+Y3JlZGl0aZRLAowLTl9wYWdhbWVudGmUSwJ1jAVtZXRhc5R9lCiMBUNvbnRvlEsDaBhLAYwGQ2Fu
+YWxllEsBdXViYXUu
+</properties>
+		<properties node_id="4" format="pickle">gASVGgMAAAAAAAB9lCiMDWF0dHJfeF9pc19hYnOUiYwNYXR0cl95X2lzX2Fic5SJjAthdXRvX2Nv
+bW1pdJSIjAthdXRvX3NhbXBsZZSIjAlzZWxlY3Rpb26UTowRdG9vbHRpcF9zaG93c19hbGyUiIwP
+dmlzdWFsX3NldHRpbmdzlH2UjAVncmFwaJR9lCiMF2FnZ3JlZ2F0ZV9kZW5zZV9yZWdpb25zlImM
+C2FscGhhX3ZhbHVllEtzjA1jbGFzc19kZW5zaXR5lImMEWppdHRlcl9jb250aW51b3VzlImMC2pp
+dHRlcl9zaXpllEsAjBNsYWJlbF9vbmx5X3NlbGVjdGVklImMFm9ydGhvbm9ybWFsX3JlZ3Jlc3Np
+b26UiYwLcG9pbnRfd2lkdGiUSwaMDHNob3dfZWxsaXBzZZSJjAlzaG93X2dyaWSUiYwLc2hvd19s
+ZWdlbmSUiIwNc2hvd19yZWdfbGluZZSJdYwLX192ZXJzaW9uX1+USwWMEGNvbnRleHRfc2V0dGlu
+Z3OUXZSMFW9yYW5nZXdpZGdldC5zZXR0aW5nc5SMB0NvbnRleHSUk5QpgZR9lCiMBnZhbHVlc5R9
+lCiMCmF0dHJfY29sb3KUjAdQZXJpb2RvlEtlhpSMCmF0dHJfbGFiZWyUTkr+////hpSMCmF0dHJf
+c2hhcGWUTkr+////hpSMCWF0dHJfc2l6ZZROSv7///+GlIwGYXR0cl94lIwNQWNjcmVkaXRpX0VV
+UpRLZoaUjAxhdHRyX3hfbG93ZXKUTkr+////hpSMDGF0dHJfeF91cHBlcpROSv7///+GlIwGYXR0
+cl95lIwNUGFnYW1lbnRpX0VVUpRLZoaUjAxhdHRyX3lfbG93ZXKUTkr+////hpSMDGF0dHJfeV91
+cHBlcpROSv7///+GlGgJfZRoF0sFdYwKYXR0cmlidXRlc5R9lChoK0sCaDJLAowLTl9hY2NyZWRp
+dGmUSwKMC05fcGFnYW1lbnRplEsCdYwFbWV0YXOUfZQojAVDb250b5RLA2giSwGMBkNhbmFsZZRL
+AXV1YmF1Lg==
+</properties>
+		<properties node_id="5" format="pickle">gASVVwEAAAAAAAB9lCiMC2F1dG9fY29tbWl0lIiMEHB1cmdlX2F0dHJpYnV0ZXOUiYwNcHVyZ2Vf
+Y2xhc3Nlc5SJjBB1cGRhdGVfb25fY2hhbmdllIiMC19fdmVyc2lvbl9flEsCjBBjb250ZXh0X3Nl
+dHRpbmdzlF2UjBVvcmFuZ2V3aWRnZXQuc2V0dGluZ3OUjAdDb250ZXh0lJOUKYGUfZQojAZ2YWx1
+ZXOUfZQojApjb25kaXRpb25zlF2UKIwNQWNjcmVkaXRpX0VVUpRLAksEXZRHQMESgAAAAABhdJRh
+aAVLAnWMCmF0dHJpYnV0ZXOUfZQoaBFLAowNUGFnYW1lbnRpX0VVUpRLAowLTl9hY2NyZWRpdGmU
+SwKMC05fcGFnYW1lbnRplEsCdYwFbWV0YXOUfZQojAVDb250b5RLA4wHUGVyaW9kb5RLAYwGQ2Fu
+YWxllEsBdXViYXUu
+</properties>
+		<properties node_id="6" format="pickle">gASVXQEAAAAAAAB9lCiMC2F1dG9fY29tbWl0lIiMEXNlbF9hZ2dfZnVuY3Rpb25zlI+UKEsAkIwJ
+c2VsZWN0aW9ulI+UjAtfX3ZlcnNpb25fX5RLAowQY29udGV4dF9zZXR0aW5nc5RdlIwVb3Jhbmdl
+d2lkZ2V0LnNldHRpbmdzlIwHQ29udGV4dJSTlCmBlH2UKIwGdmFsdWVzlH2UKIwLY29sX2ZlYXR1
+cmWUjAdQZXJpb2RvlEtlhpSMC3Jvd19mZWF0dXJllIwGQ2FuYWxllEtlhpSMC3ZhbF9mZWF0dXJl
+lIwNQWNjcmVkaXRpX0VVUpRLZoaUaAZLAnWMCmF0dHJpYnV0ZXOUfZQoaBdLAowNUGFnYW1lbnRp
+X0VVUpRLAowLTl9hY2NyZWRpdGmUSwKMC05fcGFnYW1lbnRplEsCdYwFbWV0YXOUfZQojAVDb250
+b5RLA2gRSwFoFEsBdXViYXUu
+</properties>
+		<properties node_id="7" format="literal">{   '__version__': 1,
+    'auto_commit': True,
+    'color_by_class': True,
+    'select_rows': True,
+    'show_attribute_labels': True,
+    'show_distributions': True,
+    'stored_selection': {'columns': [], 'rows': []},
+    'stored_sort': [('Accrediti_EUR', -1)]}</properties>
+		<properties node_id="8" format="pickle">gASVyQEAAAAAAAB9lCiMB2NvbXBhcmWUSwCME29yZGVyX2J5X2ltcG9ydGFuY2WUiYwcb3JkZXJf
+Z3JvdXBpbmdfYnlfaW1wb3J0YW5jZZSJjBBzaG93X2Fubm90YXRpb25zlIiMC3Nob3dfbGFiZWxz
+lIiMDXNpZ190aHJlc2hvbGSURz+pmZmZmZmajApzb3J0X2ZyZXFzlImMCHN0YXR0ZXN0lEsAjAlz
+dHJldGNoZWSUiIwLX192ZXJzaW9uX1+USwGMEGNvbnRleHRfc2V0dGluZ3OUXZSMFW9yYW5nZXdp
+ZGdldC5zZXR0aW5nc5SMB0NvbnRleHSUk5QpgZR9lCiMBnZhbHVlc5R9lCiMCWF0dHJpYnV0ZZSM
+DUFjY3JlZGl0aV9FVVKUS2aGlIwJZ3JvdXBfdmFylIwHUGVyaW9kb5RLZYaUjAlzZWxlY3Rpb26U
+KUr+////hpRoCksBdYwKYXR0cmlidXRlc5R9lChoFUsCjA1QYWdhbWVudGlfRVVSlEsCjAtOX2Fj
+Y3JlZGl0aZRLAowLTl9wYWdhbWVudGmUSwJ1jAVtZXRhc5R9lCiMBUNvbnRvlEsDaBhLAYwGQ2Fu
+YWxllEsBdXViYXUu
+</properties>
+		<properties node_id="9" format="literal">{   '__version__': 2,
+    'currentScriptIndex': 0,
+    'scriptLibrary': [   {   'filename': None,
+                             'name': 'Modello storico',
+                             'script': '# Isolation Forest storica. I dati arrivano dal nodo Concatenate.\n'
+                                       '# X contiene soltanto i 4 indicatori operativi dei conti.\n'
+                                       'from sklearn.ensemble import IsolationForest\n'
+                                       'from Orange.data import DiscreteVariable\n'
+                                       '\n'
+                                       'out_data = None\n'
+                                       'if in_data is not None:\n'
+                                       '    periodo = in_data.domain["Periodo"]\n'
+                                       '    if {"Set 2025", "Set 2026"}.issubset(periodo.values):\n'
+                                       '        date = in_data.get_column(periodo)\n'
+                                       '        t0 = in_data[date == periodo.to_val("Set 2025")]\n'
+                                       '        t1 = in_data[date == periodo.to_val("Set 2026")]\n'
+                                       '        if len(t0) and len(t1):\n'
+                                       '            # Solo T0 determina gli alberi e la soglia.\n'
+                                       '            modello = IsolationForest(n_estimators=100,\n'
+                                       '                                      contamination=0.05, random_state=42)\n'
+                                       '            modello.fit(t0.X)\n'
+                                       '            inlier = modello.predict(t1.X) == 1\n'
+                                       '            # Come nel widget Outliers, 0 indica Yes e 1 indica No.\n'
+                                       '            esito = DiscreteVariable("Outlier", values=("Yes", "No"))\n'
+                                       '            out_data = t1.add_column(esito, inlier.astype(float), to_metas=True)\n'
+                                       '            print("T0 (training):", sum(modello.predict(t0.X) == -1), "su", len(t0))\n'
+                                       '            print("T1 (verifica):", sum(~inlier), "su", len(t1))\n'
+                                       '    else:\n'
+                                       '        print("In attesa di entrambi i campioni.")\n'
+                                       '\n'
+                                       '# Verifica descrittiva separata dal modello: distanza fra distribuzioni.\n'
+                                       'if out_data is not None:\n'
+                                       '    from scipy.stats import ks_2samp\n'
+                                       '    x0 = t0.get_column("Accrediti_EUR")\n'
+                                       '    x1 = t1.get_column("Accrediti_EUR")\n'
+                                       '    canale = t1.domain["Canale"]\n'
+                                       '    if "Convenzione" in canale.values:\n'
+                                       '        nuovi = t1.get_column(canale) == canale.to_val("Convenzione")\n'
+                                       '        print("D di KS (tutti):", round(ks_2samp(x0, x1).statistic, 4))\n'
+                                       '        print("D di KS (canali storici):", round(ks_2samp(x0, x1[~nuovi]).statistic, 4))\n'}],
+    'scriptText': '# Isolation Forest storica. I dati arrivano dal nodo Concatenate.\n'
+                  '# X contiene soltanto i 4 indicatori operativi dei conti.\n'
+                  'from sklearn.ensemble import IsolationForest\n'
+                  'from Orange.data import DiscreteVariable\n'
+                  '\n'
+                  'out_data = None\n'
+                  'if in_data is not None:\n'
+                  '    periodo = in_data.domain["Periodo"]\n'
+                  '    if {"Set 2025", "Set 2026"}.issubset(periodo.values):\n'
+                  '        date = in_data.get_column(periodo)\n'
+                  '        t0 = in_data[date == periodo.to_val("Set 2025")]\n'
+                  '        t1 = in_data[date == periodo.to_val("Set 2026")]\n'
+                  '        if len(t0) and len(t1):\n'
+                  '            # Solo T0 determina gli alberi e la soglia.\n'
+                  '            modello = IsolationForest(n_estimators=100,\n'
+                  '                                      contamination=0.05, random_state=42)\n'
+                  '            modello.fit(t0.X)\n'
+                  '            inlier = modello.predict(t1.X) == 1\n'
+                  '            # Come nel widget Outliers, 0 indica Yes e 1 indica No.\n'
+                  '            esito = DiscreteVariable("Outlier", values=("Yes", "No"))\n'
+                  '            out_data = t1.add_column(esito, inlier.astype(float), to_metas=True)\n'
+                  '            print("T0 (training):", sum(modello.predict(t0.X) == -1), "su", len(t0))\n'
+                  '            print("T1 (verifica):", sum(~inlier), "su", len(t1))\n'
+                  '    else:\n'
+                  '        print("In attesa di entrambi i campioni.")\n'
+                  '\n'
+                  '# Verifica descrittiva separata dal modello: distanza fra distribuzioni.\n'
+                  'if out_data is not None:\n'
+                  '    from scipy.stats import ks_2samp\n'
+                  '    x0 = t0.get_column("Accrediti_EUR")\n'
+                  '    x1 = t1.get_column("Accrediti_EUR")\n'
+                  '    canale = t1.domain["Canale"]\n'
+                  '    if "Convenzione" in canale.values:\n'
+                  '        nuovi = t1.get_column(canale) == canale.to_val("Convenzione")\n'
+                  '        print("D di KS (tutti):", round(ks_2samp(x0, x1).statistic, 4))\n'
+                  '        print("D di KS (canali storici):", round(ks_2samp(x0, x1[~nuovi]).statistic, 4))\n'}</properties>
+		<properties node_id="10" format="pickle">gASVaQEAAAAAAAB9lCiMC2F1dG9fY29tbWl0lIiMEXNlbF9hZ2dfZnVuY3Rpb25zlI+UKEsAkIwJ
+c2VsZWN0aW9ulI+UjAtfX3ZlcnNpb25fX5RLAowQY29udGV4dF9zZXR0aW5nc5RdlIwVb3Jhbmdl
+d2lkZ2V0LnNldHRpbmdzlIwHQ29udGV4dJSTlCmBlH2UKIwGdmFsdWVzlH2UKIwLY29sX2ZlYXR1
+cmWUjAdPdXRsaWVylEtlhpSMC3Jvd19mZWF0dXJllIwGQ2FuYWxllEtlhpSMC3ZhbF9mZWF0dXJl
+lIwNQWNjcmVkaXRpX0VVUpRLZoaUaAZLAnWMCmF0dHJpYnV0ZXOUfZQoaBdLAowNUGFnYW1lbnRp
+X0VVUpRLAowLTl9hY2NyZWRpdGmUSwKMC05fcGFnYW1lbnRplEsCdYwFbWV0YXOUfZQojAVDb250
+b5RLA4wHUGVyaW9kb5RLAWgUSwFoEUsBdXViYXUu
+</properties>
+		<properties node_id="11" format="literal">{   '__version__': 2,
+    'auto_commit': True,
+    'cov_editor': {'cont': 10, 'empirical_covariance': False, 'support_fraction': 1},
+    'isf_editor': {'cont': 5, 'replicable': True},
+    'lof_editor': {'cont': 10, 'metric_index': 0, 'n_neighbors': 20},
+    'outlier_method': 3,
+    'svm_editor': {'gamma': 0.01, 'nu': 50}}</properties>
+		<properties node_id="12" format="pickle">gASVaQEAAAAAAAB9lCiMC2F1dG9fY29tbWl0lIiMEXNlbF9hZ2dfZnVuY3Rpb25zlI+UKEsAkIwJ
+c2VsZWN0aW9ulI+UjAtfX3ZlcnNpb25fX5RLAowQY29udGV4dF9zZXR0aW5nc5RdlIwVb3Jhbmdl
+d2lkZ2V0LnNldHRpbmdzlIwHQ29udGV4dJSTlCmBlH2UKIwGdmFsdWVzlH2UKIwLY29sX2ZlYXR1
+cmWUjAdPdXRsaWVylEtlhpSMC3Jvd19mZWF0dXJllIwGQ2FuYWxllEtlhpSMC3ZhbF9mZWF0dXJl
+lIwNQWNjcmVkaXRpX0VVUpRLZoaUaAZLAnWMCmF0dHJpYnV0ZXOUfZQoaBdLAowNUGFnYW1lbnRp
+X0VVUpRLAowLTl9hY2NyZWRpdGmUSwKMC05fcGFnYW1lbnRplEsCdYwFbWV0YXOUfZQojAVDb250
+b5RLA4wHUGVyaW9kb5RLAWgUSwFoEUsBdXViYXUu
+</properties>
+	</node_properties>
+	<session_state>
+		<window_groups />
+	</session_state>
+</scheme>
