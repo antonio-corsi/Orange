@@ -1,0 +1,54 @@
+import numpy as np
+from scipy import stats
+from Orange.data import Table, Domain, ContinuousVariable, StringVariable
+
+# --- CONFIGURAZIONE ---
+# Sostituisci con il nome esatto della colonna numerica del tuo dataset
+nome_variabile = "NomeDellaTuaVariabile"
+livello_confidenza = 0.95
+# ----------------------
+
+if in_data is not None:
+    try:
+        colonna = in_data.get_column(nome_variabile)
+    except ValueError:
+        raise ValueError(f"La variabile '{nome_variabile}' non è presente nel dataset.")
+
+    # Rimuove eventuali valori mancanti (NaN)
+    dati_validi = colonna[~np.isnan(colonna)]
+    n = len(dati_validi)
+
+    if n < 2:
+        raise ValueError("Servono almeno 2 valori numerici validi per calcolare l'intervallo di confidenza.")
+
+    # Calcolo della media campionaria e dell'errore standard
+    media = np.mean(dati_validi)
+    errore_standard = stats.sem(dati_validi)
+
+    # Intervallo di confidenza al 95% con distribuzione t di Student
+    limite_inf, limite_sup = stats.t.interval(
+        confidence=livello_confidenza,
+        df=n - 1,
+        loc=media,
+        scale=errore_standard
+    )
+    margine_errore = limite_sup - media
+
+    # Definizione della tabella di output per Orange
+    out_domain = Domain(
+        attributes=[
+            ContinuousVariable("Campione (n)"),
+            ContinuousVariable("Media"),
+            ContinuousVariable("Errore Standard"),
+            ContinuousVariable("Margine d'Errore"),
+            ContinuousVariable("IC 95% Inferiore"),
+            ContinuousVariable("IC 95% Superiore"),
+        ],
+        metas=[StringVariable("Variabile")]
+    )
+
+    X = np.array([[n, media, errore_standard, margine_errore, limite_inf, limite_sup]])
+    metas = np.array([[nome_variabile]], dtype=object)
+    out_data = Table.from_numpy(out_domain, X, metas=metas)
+else:
+    out_data = None
