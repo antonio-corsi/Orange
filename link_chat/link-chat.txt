@@ -1,0 +1,26 @@
+Estrazione metadati bancari: https://chatgpt.com/share/6b2bfba1-9f84-83eb-b75d-86815bba5ee3
+
+Infografica Clustering Bancario: https://chatgpt.com/share/6b2bfbca-7420-83ed-9150-dffdeefbbeb8
+
+Infografica Dataset Traing Test: https://chatgpt.com/share/6b2bde28-7848-83eb-9521-dff3f47f8ca4
+
+Genera Archivio clienti CSV: https://chatgpt.com/share/6b2bfc23-dfa0-83eb-91f6-b5b1f6846cff
+
+Spiega il data sampler di Orange: https://chatgpt.com/share/6b2bfc41-60e0-83eb-bc89-c9d7d214d8e6
+
+Generazione Dati mancanti: https://chatgpt.com/share/6b2bfc61-0d04-83eb-b3fd-e7379ad5022b
+
+Infografica Previsione Imputazione: https://chatgpt.com/share/6b2bfc7d-72f8-83eb-891a-ee2500d55a2a
+
+Boxplot di Orange spiegato: https://chatgpt.com/share/6b2bfc93-f7f4-83eb-a472-4fd53e40c1aa
+
+Grafici reddito cliente: https://chatgpt.com/share/6b2bfca8-3e34-83ed-8775-ce8c5ca31f70
+
+Crea serie storiche valutarie in formato csv: https://chatgpt.com/share/6b2bfcbe-b1b8-83eb-b9ab-ef2d82eef318
+
+Motivi dell'analisi esplorativa: https://chatgpt.com/share/6b2a40bb-023c-83eb-9c9c-57a1036b1738
+
+Genera CSV con outlier: https://chatgpt.com/share/6b2bfd01-8944-83eb-a6dc-2c4ce8531d71
+
+
+
