@@ -1,0 +1,11 @@
+id_immobile,citta,zona,superficie_mq,locali,piano,ascensore,stato,classe_energetica
+I010001,Torino,Centro,93,3,4,Sì,Ristrutturato,C
+I010002,Torino,Periferia,64,2,1,No,Da ristrutturare,G
+I010003,Milano,Semicentro,77,3,5,Sì,Buono,D
+I010004,Milano,Centro,128,4,3,Sì,Nuovo,A
+I010005,Roma,Periferia,108,4,2,Sì,Buono,E
+I010006,Roma,Semicentro,53,2,3,No,Da ristrutturare,F
+I010007,Bologna,Centro,84,3,2,Sì,Ristrutturato,B
+I010008,Bologna,Semicentro,149,5,6,Sì,Buono,D
+I010009,Bari,Periferia,71,2,1,No,Buono,E
+I010010,Bari,Semicentro,117,4,4,Sì,Ristrutturato,C
